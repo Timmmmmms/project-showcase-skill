@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Ferrite-KV 4KB 零拷贝存储页内存布局">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="880" height="500" rx="14" fill="url(#bgGrad)"/>
+  <rect width="880" height="500" rx="14" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="24" width="824" height="44" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+  <circle cx="50" cy="46" r="5" fill="#38bdf8"/>
+  <text x="66" y="51" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">FERRITE-KV :: 4096B ZERO-COPY PAGE LAYOUT (MMAP ALIGNED)</text>
+  <text x="720" y="51" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="12">CRC32C VERIFIED</text>
+
+  <!-- 页头区域 -->
+  <rect x="28" y="88" width="824" height="72" rx="8" fill="#13223b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="28" y="88" width="6" height="72" rx="3" fill="url(#accentBar)"/>
+  <text x="48" y="114" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">0x0000 - 0x003F · PAGE HEADER (64 BYTES)</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#cbd5e1">
+    <rect x="48" y="124" width="145" height="24" rx="4" fill="#0b1220" stroke="#334155"/>
+    <text x="58" y="140">magic: 0x464B5631</text>
+    <rect x="204" y="124" width="145" height="24" rx="4" fill="#0b1220" stroke="#334155"/>
+    <text x="214" y="140">tx_epoch: 10842</text>
+    <rect x="360" y="124" width="150" height="24" rx="4" fill="#0b1220" stroke="#334155"/>
+    <text x="370" y="140">slot_count: 128</text>
+    <rect x="521" y="124" width="145" height="24" rx="4" fill="#0b1220" stroke="#334155"/>
+    <text x="531" y="140">free_off: 0x0A40</text>
+    <rect x="677" y="124" width="158" height="24" rx="4" fill="#0b1220" stroke="#0ea5e9"/>
+    <text x="687" y="140" fill="#7dd3fc">crc32c: 0x9E4A11B0</text>
+  </g>
+
+  <!-- 槽位索引数组 + 自由空间 + KV 载荷区 -->
+  <rect x="28" y="178" width="260" height="196" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="46" y="204" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">SLOT OFFSET ARRAY (正向增长)</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+    <rect x="46" y="218" width="224" height="28" rx="4" fill="#172554" stroke="#38bdf8"/>
+    <text x="56" y="236" fill="#e0f2fe">slot[0] -> off:0x0F60 len:96B</text>
+    <rect x="46" y="254" width="224" height="28" rx="4" fill="#1e293b" stroke="#475569"/>
+    <text x="56" y="272" fill="#cbd5e1">slot[1] -> off:0x0EE0 len:128B</text>
+    <rect x="46" y="290" width="224" height="28" rx="4" fill="#1e293b" stroke="#475569"/>
+    <text x="56" y="308" fill="#cbd5e1">slot[2] -> off:0x0E70 len:112B</text>
+    <rect x="46" y="326" width="224" height="28" rx="4" fill="#0b1220" stroke="#334155" stroke-dasharray="4 3"/>
+    <text x="56" y="344" fill="#64748b">slot[3..127] · O(log N) 二分</text>
+  </g>
+
+  <!-- 中间空闲区 -->
+  <rect x="306" y="178" width="148" height="196" rx="8" fill="#0b1220" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="380" y="264" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">FREE GAP</text>
+  <text x="380" y="286" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="11">1,472 BYTES</text>
+  <path d="M 326 314 L 434 314" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="380" y="334" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">&lt;- 双向紧凑增长 -&gt;</text>
+
+  <!-- 右侧 KV 载荷区 -->
+  <rect x="472" y="178" width="380" height="196" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="490" y="204" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">IMMUTABLE KV PAYLOADS (逆向对齐写入)</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+    <rect x="490" y="218" width="344" height="42" rx="5" fill="#0c2a3a" stroke="#38bdf8"/>
+    <text x="502" y="236" fill="#7dd3fc">key="user:4091:session" (zero-copy &amp;[u8])</text>
+    <text x="502" y="252" fill="#94a3b8">val={role:"admin", ttl:3600} · 8B aligned</text>
+
+    <rect x="490" y="270" width="344" height="42" rx="5" fill="#172033" stroke="#475569"/>
+    <text x="502" y="288" fill="#e2e8f0">key="order:88210:state" (mvcc_ver: 912)</text>
+    <text x="502" y="304" fill="#94a3b8">val=0x1F8B08... · inline compressed</text>
+
+    <rect x="490" y="322" width="344" height="36" rx="5" fill="#0b1220" stroke="#334155"/>
+    <text x="502" y="344" fill="#64748b">direct mmap slice -&gt; 0 heap alloc / 0 serde copy</text>
+  </g>
+
+  <!-- 底部 Bloom Footer -->
+  <rect x="28" y="392" width="824" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.7"/>
+  <text x="48" y="418" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700">0x0F80 - 0x0FFF · INLINE BLOOM FILTER &amp; SNAPSHOT POINTER (128 BYTES)</text>
+  <text x="48" y="442" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">10 bits/key 双哈希位图：99.2% 不存在键在进入页二分查找前即被 L1 缓存直接过滤</text>
+  <text x="48" y="460" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">snapshot_parent_page: 0x0041C000  |  cow_refcount: 2  |  sync_mode: fdatasync_group</text>
+</svg>

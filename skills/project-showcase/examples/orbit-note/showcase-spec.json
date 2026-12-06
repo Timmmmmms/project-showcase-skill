@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "project_name": "Orbit-Note",
+    "tagline": "常驻屏幕边缘的太空舱灵感桌面便签与番茄钟伴侣",
+    "description": "一款零打扰、触感 Q 弹的本地优先桌面伴侣应用。平时安静贴边隐藏，灵感闪现时快捷键 120ms 弹出速记并直写本地 Markdown，陪你稳步完成每一个深度专注周期。",
+    "theme": "playful-tactile",
+    "default_mode": "light",
+    "lang": "zh-CN",
+    "version": "v1.6.2",
+    "repo_url": "https://example.org/orbit-note/orbit-note",
+    "license": "MIT",
+    "primary_cta": {
+      "label": "立即安装",
+      "href": "#quickstart"
+    }
+  },
+  "assets": {
+    "capsule_ui": {
+      "path": "assets/capsule-ui.svg",
+      "kind": "image",
+      "alt": "Orbit-Note 太空舱悬浮伴侣与工作区总览界面",
+      "title": "悬浮太空舱主界面"
+    },
+    "edge_dock": {
+      "path": "assets/edge-dock.svg",
+      "kind": "image",
+      "alt": "Orbit-Note 屏幕贴边探头模式预览",
+      "title": "磁吸贴边防遮挡模式"
+    },
+    "focus_cards": {
+      "path": "assets/focus-cards.svg",
+      "kind": "image",
+      "alt": "Orbit-Note 本地 Markdown 灵感卡片盒视图",
+      "title": "纯本地 Markdown 卡片盒"
+    }
+  },
+  "custom_stages": {
+    "orbit-dock-stage": {
+      "html": "<div class=\"on-stage\" data-state=\"focus\"><div class=\"on-desktop\"><div class=\"on-win-dots\"><span></span><span></span><span></span><small class=\"on-win-title\">虚拟桌面互动舱 · 移动光标看小助手眼神跟随</small></div><div class=\"on-arena\" data-arena><div class=\"on-particles\" data-particles></div><div class=\"on-note-pop\" data-note-pop><span class=\"on-note-tag\">#灵感速记</span><p>把周报总结改写成 3 条数据结论 → Enter 已落盘</p></div><div class=\"on-capsule\" data-capsule><div class=\"on-antenna\"></div><div class=\"on-visor\"><span class=\"on-eye\" data-eye><i class=\"on-pupil\" data-pupil></i></span><span class=\"on-eye\" data-eye><i class=\"on-pupil\" data-pupil></i></span></div><div class=\"on-mouth\" data-mouth></div><div class=\"on-badge\" data-badge>24:59 专注中</div></div><div class=\"on-bubble\" data-bubble>正在陪你专注冲刺！晃晃鼠标看看我~</div></div></div><div class=\"on-controls\" role=\"group\" aria-label=\"切换太空舱状态\"><button type=\"button\" class=\"on-pill is-active\" data-mode=\"focus\">专注计时中</button><button type=\"button\" class=\"on-pill\" data-mode=\"capture\">灵感速记弹出</button><button type=\"button\" class=\"on-pill\" data-mode=\"peek\">贴边躲猫猫</button><button type=\"button\" class=\"on-pill\" data-mode=\"poke\">戳一戳互动</button></div></div>",
+      "css": ".on-stage { display: flex; flex-direction: column; gap: 14px; padding: 14px; font-family: var(--ps-font-sans); color: var(--ps-text); user-select: none; } .on-desktop { border-radius: var(--ps-radius-lg); border: 1px solid var(--ps-border-strong); background: var(--ps-surface-elevated); overflow: hidden; box-shadow: var(--ps-shadow-md); } .on-win-dots { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--ps-border); background: var(--ps-bg-subtle); } .on-win-dots span { width: 9px; height: 9px; border-radius: 999px; background: var(--ps-border-strong); } .on-win-dots span:nth-child(1) { background: #fb7185; } .on-win-dots span:nth-child(2) { background: #fbbf24; } .on-win-dots span:nth-child(3) { background: #34d399; } .on-win-title { margin-left: 8px; font-size: 0.76rem; color: var(--ps-text-muted); } .on-arena { position: relative; height: 278px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 20% 20%, var(--ps-accent-soft), transparent 55%), var(--ps-surface); } .on-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .on-spark { position: absolute; width: 8px; height: 8px; border-radius: 999px; background: var(--ps-accent); animation: on-pop 650ms ease-out forwards; } @keyframes on-pop { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); } } .on-capsule { position: relative; width: 126px; height: 126px; border-radius: 38px; background: var(--ps-surface-elevated); border: 3px solid var(--ps-accent); box-shadow: 0 10px 0 var(--ps-accent-soft), var(--ps-shadow-md); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: transform 360ms var(--ps-ease-spring), border-color 220ms ease; cursor: pointer; } .on-antenna { position: absolute; top: -14px; width: 12px; height: 12px; border-radius: 999px; background: var(--ps-secondary); border: 2px solid var(--ps-surface-elevated); } .on-visor { width: 86px; height: 42px; border-radius: 21px; background: #1c1917; display: flex; align-items: center; justify-content: space-evenly; padding: 0 8px; } .on-eye { width: 22px; height: 22px; border-radius: 999px; background: #292524; display: flex; align-items: center; justify-content: center; overflow: hidden; } .on-pupil { width: 11px; height: 11px; border-radius: 999px; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; display: block; transition: transform 70ms linear; } .on-mouth { width: 22px; height: 8px; border-bottom: 3px solid var(--ps-accent); border-radius: 0 0 14px 14px; transition: transform 220ms ease; } .on-badge { position: absolute; bottom: -14px; padding: 3px 10px; border-radius: 999px; background: var(--ps-accent); color: var(--ps-accent-contrast); font-family: var(--ps-font-mono); font-size: 0.72rem; font-weight: 700; white-space: nowrap; } .on-bubble { margin-top: 26px; padding: 7px 14px; border-radius: var(--ps-radius-pill); background: var(--ps-bg-subtle); border: 1px solid var(--ps-border); font-size: 0.82rem; color: var(--ps-text-secondary); max-width: 90%; text-align: center; } .on-note-pop { position: absolute; top: 16px; left: 16px; width: 210px; padding: 10px 12px; border-radius: var(--ps-radius-md); background: var(--ps-surface-elevated); border: 2px solid var(--ps-secondary); box-shadow: var(--ps-shadow-md); opacity: 0; transform: translateY(-10px) scale(0.92); pointer-events: none; transition: all 280ms var(--ps-ease-spring); } .on-note-pop p { margin: 4px 0 0; font-size: 0.76rem; color: var(--ps-text-secondary); line-height: 1.45; } .on-note-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--ps-secondary); font-family: var(--ps-font-mono); } .on-stage[data-state=\"capture\"] .on-note-pop { opacity: 1; transform: translateY(0) scale(1); } .on-stage[data-state=\"capture\"] .on-capsule { transform: translateX(62px) rotate(4deg); } .on-stage[data-state=\"peek\"] .on-capsule { transform: translateX(150px) rotate(-10deg) scale(0.92); border-color: var(--ps-secondary); } .on-stage[data-state=\"poke\"] .on-capsule { transform: scale(1.12, 0.88) translateY(-6px); } .on-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .on-pill { padding: 7px 13px; border-radius: var(--ps-radius-pill); border: 1.5px solid var(--ps-border-strong); background: var(--ps-surface); color: var(--ps-text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 180ms var(--ps-ease-spring); } .on-pill:hover { border-color: var(--ps-accent); color: var(--ps-text); transform: translateY(-2px); } .on-pill.is-active { background: var(--ps-accent); color: var(--ps-accent-contrast); border-color: var(--ps-accent); box-shadow: var(--ps-shadow-sm); }",
+      "js": "const stageEl = root.querySelector('.on-stage'); const arena = root.querySelector('[data-arena]'); const pupils = Array.from(root.querySelectorAll('[data-pupil]')); const badge = root.querySelector('[data-badge]'); const bubble = root.querySelector('[data-bubble]'); const particles = root.querySelector('[data-particles]'); const capsule = root.querySelector('[data-capsule]'); const pills = Array.from(root.querySelectorAll('[data-mode]')); const MODES = { focus: { badge: '24:59 专注中', text: '正在陪你专注冲刺！晃晃鼠标看看我的眼神跟随~' }, capture: { badge: 'Alt+Space 速记', text: '120ms 弹出灵感卡片，按 Enter 自动归档到本地 Markdown。' }, peek: { badge: '贴边隐藏 18px', text: '已缩进屏幕右侧边缘，把 98% 画面还给你的编辑器。' }, poke: { badge: '能量 +100%', text: '嘿呀！被你戳中啦，给你撒一把星尘粒子加油！' } }; function spawnParticles() { const colors = ['#f97316', '#10b981', '#fbbf24', '#38bdf8']; for (let i = 0; i < 12; i++) { const dot = document.createElement('span'); dot.className = 'on-spark'; const angle = (Math.PI * 2 * i) / 12; const dist = 42 + Math.random() * 44; dot.style.left = '50%'; dot.style.top = '45%'; dot.style.background = colors[i % colors.length]; dot.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px'); dot.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px'); particles.appendChild(dot); window.setTimeout(() => dot.remove(), 680); } } function setMode(mode) { const cfg = MODES[mode] || MODES.focus; stageEl.setAttribute('data-state', mode); badge.textContent = cfg.badge; bubble.textContent = cfg.text; pills.forEach((p) => p.classList.toggle('is-active', p.dataset.mode === mode)); if (mode === 'poke' || mode === 'capture') spawnParticles(); } arena.addEventListener('pointermove', (e) => { const rect = arena.getBoundingClientRect(); const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2; const tx = Math.max(-5, Math.min(5, nx * 5.5)); const ty = Math.max(-4.5, Math.min(4.5, ny * 5)); pupils.forEach((p) => { p.style.transform = 'translate(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px)'; }); }); arena.addEventListener('pointerleave', () => { pupils.forEach((p) => { p.style.transform = 'translate(0px, 0px)'; }); }); capsule.addEventListener('click', () => setMode('poke')); root.addEventListener('click', (e) => { const btn = e.target.closest('[data-mode]'); if (btn) setMode(btn.dataset.mode); });",
+      "fallback_note": "太空舱桌面互动舱需要启用 JavaScript 以体验眼神跟随与状态切换。"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "layout": "split",
+      "badges": [
+        "v1.6.2",
+        "macOS / Windows",
+        "本地 Markdown 优先",
+        "内存 < 35MB"
+      ],
+      "headline": "不抢镜的桌面太空舱，接住每一闪而过的灵感",
+      "highlight_text": "每一闪而过的灵感",
+      "subheadline": "Orbit-Note 平时安静贴边隐藏，只在需要时以 Q 弹触感滑出：快捷键 120ms 记下一句话、轻点开启番茄专注，所有内容实时落盘为纯文本 Markdown。",
+      "actions": [
+        {
+          "label": "复制安装命令",
+          "variant": "primary",
+          "copy_text": "brew install --cask orbit-note"
+        },
+        {
+          "label": "探索界面热点",
+          "variant": "secondary",
+          "href": "#gallery"
+        }
+      ],
+      "visual": {
+        "kind": "custom-stage",
+        "stage_id": "orbit-dock-stage",
+        "caption": "试着在上方互动舱移动鼠标，或点击 4 枚状态胶囊体验 Orbit-Note 的真实微交互！"
+      }
+    },
+    {
+      "id": "pain-contrast",
+      "type": "pain-contrast",
+      "nav_label": "为什么轻伴侣",
+      "eyebrow": "LESS FRICTION",
+      "title": "告别厚重笔记软件的“打开即忘”魔咒",
+      "subtitle": "记录一条 12 字的想法，不该经历切窗口、等加载、选文件夹和同步转圈。",
+      "variant": "versus",
+      "before": {
+        "label": "传统重型笔记 / 悬浮窗",
+        "title": "动辄占用 400MB 内存，打断心流",
+        "points": [
+          "为了记一句话切出全屏 IDE，3 秒后彻底忘记要写什么",
+          "云端专有数据库锁定，断网打不开，导出全是乱码格式",
+          "固定大弹窗长期挡住屏幕角落，不得不频繁最小化"
+        ]
+      },
+      "after": {
+        "label": "Orbit-Note 太空舱伴侣",
+        "title": "贴边 18px 隐身，Alt+Space 即刻落盘",
+        "points": [
+          "常驻屏幕边缘自动磁吸折叠，悬停即展、移开即隐",
+          "100% 本地 Markdown 日记文件，与 Obsidian / Logseq 原生互通",
+          "番茄钟结束仅以轻柔呼吸灯与微微摇晃提醒，绝不暴力弹窗"
+        ]
+      }
+    },
+    {
+      "id": "gallery",
+      "type": "hotspot-gallery",
+      "nav_label": "细节导览",
+      "eyebrow": "HOTSPOT TOUR",
+      "title": "点击画面脉冲热点，细看每一处贴心交互",
+      "subtitle": "从贴边探头到番茄进度条，每个像素都为高频日常使用反复打磨。",
+      "views": [
+        {
+          "id": "capsule-overview",
+          "label": "悬浮太空舱主视图",
+          "asset_key": "capsule_ui",
+          "hotspots": [
+            {
+              "x": 82,
+              "y": 20,
+              "title": "顶部番茄状态胶囊",
+              "detail": "单行展示剩余专注时间与当前状态灯；左键点击暂停/继续，滚轮滑动可直接微调 5 分钟时长。"
+            },
+            {
+              "x": 82,
+              "y": 39,
+              "title": "有生命感的太空舱小助手",
+              "detail": "专注时呈现柔和蓝光眼神，久坐提醒时会轻轻眨眼摇晃，支持完全关闭动效的极简模式。"
+            },
+            {
+              "x": 82,
+              "y": 62,
+              "title": "单行标签速记框",
+              "detail": "输入 #todo 或 #idea 自动着色归类，按 Enter 立即追加至今日 Markdown 文件并清空待命。"
+            }
+          ]
+        },
+        {
+          "id": "edge-peek",
+          "label": "磁吸贴边防遮挡模式",
+          "asset_key": "edge_dock",
+          "hotspots": [
+            {
+              "x": 90,
+              "y": 42,
+              "title": "18px 屏幕边缘探头",
+              "detail": "拖动至屏幕左右任意边缘自动磁吸隐藏，仅露出极窄状态条，全屏写代码或看文档零遮挡。"
+            },
+            {
+              "x": 90,
+              "y": 59,
+              "title": "悬停 180ms 丝滑滑出",
+              "detail": "光标轻触边缘并短暂停留 180ms 才触发滑出，有效防止日常移动鼠标误触弹出。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "scrolly-walkthrough",
+      "nav_label": "使用节奏",
+      "eyebrow": "DAILY FLOW",
+      "title": "从捕获灵感到沉淀日报，只需三步自然动作",
+      "subtitle": "无需学习复杂的双链语法，顺着你原本的工作习惯自然发生。",
+      "steps": [
+        {
+          "id": "step-capture",
+          "title": "1. Alt + Space 极速捕获",
+          "body": "无论你在终端、浏览器还是设计稿里，按下全局快捷键即可在光标附近唤出太空舱输入框，敲完回车立即归位。",
+          "pane": {
+            "kind": "code",
+            "filename": "~/OrbitVault/daily/2026-12-04.md",
+            "lang": "markdown",
+            "highlight_lines": [3, 4],
+            "code": "## 2026-12-04 灵感流\n\n- 10:15 #design 把按钮按下动效改成 2px 触感压缩\n- 14:22 #todo  给周会准备两页架构演进草图\n- 16:05 #focus 完成 3 个连续深度番茄（75 min）"
+          }
+        },
+        {
+          "id": "step-dock",
+          "title": "2. 推向边缘开启沉浸番茄",
+          "body": "把太空舱轻推到屏幕右侧即可切换为贴边隐身模式，专注进度以细微呼吸光晕呈现，不再用刺眼倒计时制造焦虑。",
+          "pane": {
+            "kind": "image",
+            "asset_key": "edge_dock",
+            "caption": "贴边探头模式：仅保留极窄边缘状态指示，不遮挡任何编辑器内容。"
+          }
+        },
+        {
+          "id": "step-vault",
+          "title": "3. 下班前一键回顾本地卡片盒",
+          "body": "所有碎片笔记天然按日期和 #标签 整理成标准 Markdown 卡片，随时可用任意文本编辑器或知识库工具直接打开。",
+          "pane": {
+            "kind": "image",
+            "asset_key": "focus_cards",
+            "caption": "纯本地文件目录结构，支持与 Obsidian、Logseq 或 Git 仓库无缝协同。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "type": "bento-grid",
+      "nav_label": "贴心特性",
+      "eyebrow": "CRAFTED DETAILS",
+      "title": "小而美，但每项能力都直击桌面高频刚需",
+      "subtitle": "克制的功能边界，换来常驻后台不足 35MB 的极低资源占用。",
+      "cards": [
+        {
+          "title": "100% 本地优先，拒绝云端绑架",
+          "description": "所有便签直接读写你指定的本地文件夹，纯 UTF-8 Markdown 格式，哪怕十年后依然随手可读。",
+          "icon": "shield",
+          "tag": "数据主权",
+          "span": 6,
+          "chips": [
+            "纯文本 Markdown",
+            "零账号登录",
+            "离线可用",
+            "Git 友好"
+          ]
+        },
+        {
+          "title": "极致轻量的原生渲染内核",
+          "description": "采用系统原生 WebView 轻壳封装，常驻内存不到 35MB，冷启动弹出延迟控制在 120ms 以内。",
+          "icon": "zap",
+          "tag": "极速响应",
+          "span": 6,
+          "metric": {
+            "value": "120ms",
+            "label": "全局快捷键呼出延迟"
+          }
+        },
+        {
+          "title": "柔和无打扰番茄节奏",
+          "description": "支持 25/5、50/10 自定义专注节拍，结束时以太空舱轻摇与呼吸灯温和提示，支持一键顺延 5 分钟。",
+          "icon": "sparkles",
+          "tag": "心流守护",
+          "span": 4
+        },
+        {
+          "title": "自定义触发词与本地动作钩子",
+          "description": "为特定标签配置本地命令行钩子，例如输入 #clip 时自动保存剪贴板摘要，打造属于你的个人效率流。",
+          "icon": "sliders",
+          "tag": "可扩展",
+          "span": 8,
+          "code_snippet": "orbit-note hook add '#todo' --append ~/OrbitVault/inbox.md"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "type": "arch-flow",
+      "nav_label": "本地架构",
+      "eyebrow": "LOCAL-FIRST PIPELINE",
+      "title": "零云端中转的纯本地数据闭环",
+      "subtitle": "从全局热键捕获到 Markdown 原子落盘，所有链路均在毫秒级本地完成。",
+      "nodes": [
+        {
+          "id": "hotkey",
+          "label": "全局热键守护",
+          "sublabel": "Alt + Space 监听",
+          "layer": 0
+        },
+        {
+          "id": "capsule",
+          "label": "太空舱悬浮层",
+          "sublabel": "磁吸贴边 / 番茄计时",
+          "layer": 1
+        },
+        {
+          "id": "parser",
+          "label": "标签解析器",
+          "sublabel": "#todo / #idea 归类",
+          "layer": 2
+        },
+        {
+          "id": "vault",
+          "label": "本地 Markdown 仓库",
+          "sublabel": "原子追加 daily.md",
+          "layer": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": "hotkey",
+          "to": "capsule",
+          "label": "120ms 唤出",
+          "animated": true
+        },
+        {
+          "from": "capsule",
+          "to": "parser",
+          "label": "Enter 提交",
+          "animated": true
+        },
+        {
+          "from": "parser",
+          "to": "vault",
+          "label": "原子落盘",
+          "animated": true
+        }
+      ],
+      "notes": [
+        {
+          "title": "零网络遥测",
+          "detail": "应用默认不发起任何后台联网请求，所有灵感记录仅留在你的本地磁盘。"
+        },
+        {
+          "title": "防冲突原子写",
+          "detail": "写入采用临时文件替换与行尾追加策略，即使 Obsidian 同时打开也不丢字。"
+        }
+      ]
+    },
+    {
+      "id": "quickstart",
+      "type": "quickstart-dock",
+      "nav_label": "立即安装",
+      "eyebrow": "INSTALL",
+      "title": "30 秒把太空舱请到你的屏幕边缘",
+      "subtitle": "支持 macOS、Windows 与源码本地构建，首次启动自动引导选择 Markdown 存储目录。",
+      "prerequisites": [
+        "macOS 13+ 或 Windows 10/11",
+        "无需注册账号",
+        "支持任意本地 Markdown 目录"
+      ],
+      "tabs": [
+        {
+          "id": "macos",
+          "label": "macOS (Homebrew)",
+          "description": "使用 Homebrew Cask 一键安装并自动注册菜单栏图标与全局快捷键。",
+          "steps": [
+            "运行下方 brew 命令安装 Orbit-Note",
+            "按 Option + Space 唤出太空舱并绑定你的本地 Vault 目录"
+          ],
+          "code": "brew install --cask orbit-note\nopen -a Orbit-Note"
+        },
+        {
+          "id": "windows",
+          "label": "Windows (Winget)",
+          "description": "通过 Winget 安装原生 WebView2 轻量包，支持开机静默贴边启动。",
+          "steps": [
+            "在 PowerShell 中执行 winget 安装",
+            "按 Alt + Space 即可开始记录第一条灵感"
+          ],
+          "code": "winget install OrbitNote.OrbitNote\norbit-note --vault \"$HOME\\OrbitVault\""
+        }
+      ]
+    }
+  ]
+}

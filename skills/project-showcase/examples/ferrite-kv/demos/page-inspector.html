@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferrite-KV 页面二进制检视器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #090d16;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .panel {
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #1e293b;
+      background: #111c33;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 700; color: #38bdf8; }
+    .btns { display: flex; gap: 8px; }
+    button {
+      border: 1px solid #334155;
+      background: #0b1220;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button.active {
+      border-color: #38bdf8;
+      background: #0c4a6e;
+      color: #f0f9ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .hex {
+      background: #070b13;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+    .hl { color: #38bdf8; font-weight: 700; }
+    .ok { color: #34d399; }
+    .dim { color: #64748b; }
+    .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kv {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      background: #0b1220;
+    }
+    .kv b { display: block; color: #7dd3fc; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="bar">
+      <span class="title">Page #0042 Binary Inspector · 4096B Zero-Copy Slice</span>
+      <div class="btns" id="tabs">
+        <button type="button" data-seg="header" class="active">Page Header</button>
+        <button type="button" data-seg="slots">Slot Index</button>
+        <button type="button" data-seg="bloom">Bloom Footer</button>
+      </div>
+    </div>
+    <div class="grid">
+      <pre class="hex" id="hex"></pre>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+  <script>
+    const SEGMENTS = {
+      header: {
+        hex: [
+          "<span class='dim'>0x0000:</span> <span class='hl'>46 4B 56 31</span> 00 01 00 00  00 00 2A 5A 00 80 0A 40  |FKV1......*Z...@|",
+          "<span class='dim'>0x0010:</span> 00 00 00 02 00 41 C0 00  <span class='ok'>9E 4A 11 B0</span> 00 00 00 00  |.....A...J......|",
+          "<span class='dim'>0x0020:</span> 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|"
+        ].join("\n"),
+        cards: [
+          ["Magic & Version", "0x464B5631 ('FKV1') · 格式版本 v1，支持向前兼容校验"],
+          ["MVCC Epoch", "tx_epoch = 10842，读写快照隔离无需加锁"],
+          ["CRC32C 校验和", "0x9E4A11B0 · SSE4.2 / NEON 硬件指令 0.4us 完成整页验签"]
+        ]
+      },
+      slots: {
+        hex: [
+          "<span class='dim'>0x0040:</span> <span class='hl'>0F 60 00 60</span> 0E E0 00 80  0E 70 00 70 0D F8 00 78  |.`.`.....p.p...x|",
+          "<span class='dim'>0x0050:</span> 0D 80 00 78 0D 10 00 70  0C 98 00 78 0C 20 00 78  |...x...p...x. .x|",
+          "<span class='dim'>0x0060:</span> <span class='ok'>0B B0 00 70</span> 0B 40 00 70  00 00 00 00 00 00 00 00  |...p.@.p........|"
+        ].join("\n"),
+        cards: [
+          ["紧凑槽位数组", "每条记录仅占 4 字节（2B 偏移 + 2B 长度），天然按 Key 字典序排列"],
+          ["二分定位复杂度", "128 条记录最多 7 次比较即可返回 mmap 内存切片引用"],
+          ["零堆分配读取", "直接返回 &[u8] 借用视图，避免 Protobuf/JSON 反序列化拷贝"]
+        ]
+      },
+      bloom: {
+        hex: [
+          "<span class='dim'>0x0F80:</span> <span class='ok'>A9 4F 11 C8</span> 7E 02 91 B4  3D 60 C2 1A 88 5E 0F 44  |.O..~...=`...^.D|",
+          "<span class='dim'>0x0F90:</span> 51 9A E3 07 2C 8B 44 F0  <span class='hl'>19 6C 3A D1</span> 0A 77 5B 2E  |Q...,.D..l:..w[.|",
+          "<span class='dim'>0x0FA0:</span> 00 00 00 0A 00 00 00 07  FF FF FF FF 00 00 00 02  |................|"
+        ].join("\n"),
+        cards: [
+          ["页内嵌布隆位图", "10 bits/key 双哈希位图，假阳性率 < 0.82%"],
+          ["缓存行友好", "128B 完整落入两个 CPU L1 Cache Line，大幅减少随机磁盘 IO"],
+          ["COW 父页指针", "指向历史快照页 0x0041C000，实现瞬时时间旅行查询"]
+        ]
+      }
+    };
+
+    const hexEl = document.getElementById("hex");
+    const detailEl = document.getElementById("detail");
+    const tabs = document.getElementById("tabs");
+
+    function render(seg) {
+      const data = SEGMENTS[seg] || SEGMENTS.header;
+      hexEl.innerHTML = data.hex;
+      detailEl.innerHTML = data.cards
+        .map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`)
+        .join("");
+      tabs.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.seg === seg);
+      });
+    }
+
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-seg]");
+      if (btn) render(btn.dataset.seg);
+    });
+    render("header");
+  </script>
+</body>
+</html>

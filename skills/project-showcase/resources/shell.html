@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{HTML_LANG}}" data-ps-theme="{{THEME_ID}}" data-ps-mode="{{COLOR_MODE}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  {{OG_TAGS}}
+  {{STYLE_BLOCK}}
+</head>
+<body id="top" class="ps-body">
+  <!-- 环境纹理与光晕背景层，随主题性格动态呈现 -->
+  <div class="ps-ambient-bg" aria-hidden="true"></div>
+
+  <!-- 顶部吸顶毛玻璃导航栏 -->
+  <header class="ps-topbar" id="ps-topbar">
+    <div class="ps-topbar-inner">
+      <a class="ps-brand" id="ps-brand" href="#top"></a>
+      <nav class="ps-nav" id="ps-nav" aria-label="页面章节导航"></nav>
+      <div class="ps-topbar-actions" id="ps-topbar-actions">
+        <button type="button" class="ps-mode-toggle" id="ps-mode-toggle" aria-label="切换亮暗外观"></button>
+        <a class="ps-btn ps-btn-primary ps-topbar-cta" id="ps-topbar-cta" href="#quickstart" hidden></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 叙事积木主渲染容器 -->
+  <main class="ps-main" id="ps-main"></main>
+
+  <!-- 页脚信息区 -->
+  <footer class="ps-footer" id="ps-footer"></footer>
+
+  <!-- 全局轻提示气泡 -->
+  <div class="ps-toast" id="ps-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 内联结构化数据与零依赖运行时脚本注入点 -->
+  {{DATA_SCRIPT_BLOCK}}
+  {{RUNTIME_SCRIPT_BLOCK}}
+</body>
+</html>

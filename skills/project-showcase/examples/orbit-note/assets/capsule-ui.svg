@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="Orbit-Note 太空舱灵感便签悬浮界面总览">
+  <defs>
+    <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#ffedd5"/>
+    </linearGradient>
+    <linearGradient id="pillCoral" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#9a3412" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="880" height="520" rx="26" fill="url(#warmBg)"/>
+  <!-- 装饰圆点 -->
+  <circle cx="110" cy="84" r="56" fill="#fed7aa" opacity="0.5"/>
+  <circle cx="775" cy="430" r="78" fill="#a7f3d0" opacity="0.45"/>
+
+  <!-- 模拟桌面主窗口背景 -->
+  <rect x="44" y="42" width="540" height="436" rx="22" fill="#ffffff" stroke="#fed7aa" stroke-width="2" filter="url(#softShadow)"/>
+  <circle cx="74" cy="70" r="6" fill="#fda4af"/>
+  <circle cx="94" cy="70" r="6" fill="#fcd34d"/>
+  <circle cx="114" cy="70" r="6" fill="#6ee7b7"/>
+  <text x="142" y="75" fill="#78716c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">工作区 · 零打扰写作画布</text>
+
+  <!-- 文本行占位 -->
+  <rect x="74" y="108" width="240" height="16" rx="8" fill="#f5f5f4"/>
+  <rect x="74" y="138" width="440" height="12" rx="6" fill="#f5f5f4"/>
+  <rect x="74" y="160" width="390" height="12" rx="6" fill="#f5f5f4"/>
+  <rect x="74" y="196" width="470" height="96" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="96" y="226" fill="#9a3412" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">✦ 灵感自动归档流</text>
+  <text x="96" y="252" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">#设计评审 把首页 Hero 右侧做成可跟随鼠标的太空舱互动舱</text>
+  <text x="96" y="274" fill="#10b981" font-family="ui-monospace, Consolas, monospace" font-size="11.5">已同步本地 Markdown · 14:22</text>
+
+  <!-- 底部快捷键提示条 -->
+  <rect x="74" y="324" width="470" height="122" rx="16" fill="#fafaf9" stroke="#e7e5e4"/>
+  <text x="96" y="354" fill="#44403c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">今日专注节奏 · 3 / 4 番茄已完成</text>
+  <rect x="96" y="374" width="420" height="14" rx="7" fill="#e7e5e4"/>
+  <rect x="96" y="374" width="315" height="14" rx="7" fill="url(#pillCoral)"/>
+  <text x="96" y="416" fill="#78716c" font-family="ui-monospace, Consolas, monospace" font-size="12">Alt + Space 呼出速记  ·  拖动贴边自动折叠为 18px 呼吸条</text>
+
+  <!-- 右侧 Orbit-Note 太空舱悬浮伴侣卡片 -->
+  <rect x="614" y="64" width="224" height="392" rx="28" fill="#ffffff" stroke="#fb923c" stroke-width="2.5" filter="url(#softShadow)"/>
+  <!-- 顶部状态胶囊 -->
+  <rect x="646" y="88" width="160" height="32" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+  <circle cx="666" cy="104" r="5" fill="#10b981"/>
+  <text x="680" y="109" fill="#c2410c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">专注中 · 21:45</text>
+
+  <!-- 太空舱吉祥物 -->
+  <circle cx="726" cy="196" r="52" fill="#ffedd5" stroke="#fb923c" stroke-width="3"/>
+  <rect x="690" y="176" width="72" height="40" rx="20" fill="#1c1917"/>
+  <circle cx="711" cy="196" r="7" fill="#38bdf8"/>
+  <circle cx="741" cy="196" r="7" fill="#38bdf8"/>
+  <circle cx="713" cy="194" r="2.5" fill="#ffffff"/>
+  <circle cx="743" cy="194" r="2.5" fill="#ffffff"/>
+  <path d="M 718 208 Q 726 214 734 208" fill="none" stroke="#fdba74" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 速记输入框预览 -->
+  <rect x="634" y="270" width="184" height="86" rx="16" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="648" y="294" fill="#9a3412" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">快速捕获一条想法...</text>
+  <text x="648" y="318" fill="#78716c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">给右键菜单加上番茄暂停</text>
+  <rect x="648" y="332" width="52" height="16" rx="8" fill="#d1fae5"/>
+  <text x="657" y="344" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="10">#todo</text>
+
+  <!-- 底部操作按钮 -->
+  <rect x="634" y="376" width="184" height="44" rx="16" fill="url(#pillCoral)"/>
+  <text x="726" y="403" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Enter 立即落盘</text>
+</svg>

@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "project_name": "Ferrite-KV",
+    "tagline": "嵌入式零拷贝键值存储与快照引擎",
+    "description": "面向低延迟边缘服务与桌面索引的 Rust/C 嵌入式 KV 引擎，基于 4KB mmap 零拷贝页布局、页内嵌布隆过滤器与无锁 MVCC 快照，消除反序列化开销。",
+    "theme": "studio-blueprint",
+    "default_mode": "dark",
+    "lang": "zh-CN",
+    "version": "v2.4.0",
+    "repo_url": "https://example.org/ferrite-kv/ferrite-kv",
+    "license": "Apache-2.0 / MIT",
+    "primary_cta": {
+      "label": "快速上手",
+      "href": "#quickstart"
+    }
+  },
+  "assets": {
+    "storage_page": {
+      "path": "assets/storage-page.svg",
+      "kind": "image",
+      "alt": "Ferrite-KV 4KB 零拷贝存储页内存布局图",
+      "title": "4KB Zero-Copy Page Layout"
+    },
+    "throughput_chart": {
+      "path": "assets/throughput.svg",
+      "kind": "image",
+      "alt": "Ferrite-KV 与传统引擎多核随机点查吞吐量对比曲线",
+      "title": "10M Keys 随机点查吞吐对比"
+    },
+    "page_inspector": {
+      "path": "demos/page-inspector.html",
+      "kind": "html",
+      "title": "4KB 页面二进制检视器"
+    }
+  },
+  "custom_stages": {
+    "lsm-sandbox": {
+      "html": "<div class=\"fkv-stage\"><div class=\"fkv-top\"><div class=\"fkv-title-wrap\"><span class=\"fkv-dot\"></span><span class=\"fkv-title\">LSM Compaction &amp; 布隆过滤器实时仿真沙盒</span></div><div class=\"fkv-actions\"><button type=\"button\" class=\"fkv-btn fkv-btn-primary\" data-act=\"write\">+ 写入随机 KV</button><button type=\"button\" class=\"fkv-btn\" data-act=\"burst\">+ 批量写入 16 条</button><button type=\"button\" class=\"fkv-btn\" data-act=\"compact\">触发 L0→L1 压实</button><button type=\"button\" class=\"fkv-btn\" data-act=\"reset\">重置</button></div></div><div class=\"fkv-slider-row\"><label class=\"fkv-slider-label\">读写比例（读请求占比：<strong data-read-pct>75%</strong>）</label><input type=\"range\" class=\"fkv-range\" min=\"10\" max=\"95\" value=\"75\" data-read-slider aria-label=\"读写比例调节\"></div><div class=\"fkv-tiers\"><div class=\"fkv-tier\"><div class=\"fkv-tier-head\"><span>MemTable（内存跳表）</span><span data-mem-stat>4 / 8 slots</span></div><div class=\"fkv-bar\"><div class=\"fkv-fill fkv-fill-mem\" data-mem-bar style=\"width:50%\"></div></div><div class=\"fkv-keys\" data-mem-keys></div></div><div class=\"fkv-tier\"><div class=\"fkv-tier-head\"><span>L0 SSTable（待压实刷盘页）</span><span data-l0-stat>2 页</span></div><div class=\"fkv-bar\"><div class=\"fkv-fill fkv-fill-l0\" data-l0-bar style=\"width:33%\"></div></div><div class=\"fkv-meta\">满 6 页自动触发后台 Compaction 归并</div></div><div class=\"fkv-tier\"><div class=\"fkv-tier-head\"><span>L1 Zero-Copy mmap 层（已归并）</span><span data-l1-stat>6 页 · Bloom 启用</span></div><div class=\"fkv-bar\"><div class=\"fkv-fill fkv-fill-l1\" data-l1-bar style=\"width:45%\"></div></div><div class=\"fkv-meta\">10 bits/key 页内嵌布隆位图直接拦截无效 IO</div></div></div><div class=\"fkv-metrics\"><div class=\"fkv-kpi\"><span class=\"fkv-kpi-lbl\">布隆过滤拦截率</span><strong class=\"fkv-kpi-val\" data-bloom-rate>99.2%</strong></div><div class=\"fkv-kpi\"><span class=\"fkv-kpi-lbl\">估算点查 P99</span><strong class=\"fkv-kpi-val\" data-p99>18 us</strong></div><div class=\"fkv-kpi\"><span class=\"fkv-kpi-lbl\">估算吞吐 QPS</span><strong class=\"fkv-kpi-val\" data-qps>1.32M</strong></div><div class=\"fkv-kpi\"><span class=\"fkv-kpi-lbl\">写放大系数</span><strong class=\"fkv-kpi-val\" data-wa>1.4x</strong></div></div><div class=\"fkv-log\" data-log>就绪：点击“写入随机 KV”或拖动读写比例滑块观察刷盘与延迟变化。</div></div>",
+      "css": ".fkv-stage { display: flex; flex-direction: column; gap: 14px; padding: 18px; color: var(--ps-text); font-family: var(--ps-font-sans); } .fkv-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; } .fkv-title-wrap { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.94rem; } .fkv-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--ps-accent); box-shadow: 0 0 10px var(--ps-accent); } .fkv-actions { display: flex; flex-wrap: wrap; gap: 8px; } .fkv-btn { padding: 6px 12px; border-radius: var(--ps-radius-sm); border: 1px solid var(--ps-border-strong); background: var(--ps-surface-elevated); color: var(--ps-text); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: transform 140ms ease, border-color 140ms ease; } .fkv-btn:hover { border-color: var(--ps-accent); transform: translateY(-1px); } .fkv-btn-primary { background: var(--ps-accent); color: var(--ps-accent-contrast); border-color: transparent; } .fkv-slider-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--ps-radius-sm); background: var(--ps-bg-subtle); border: 1px solid var(--ps-border); } .fkv-slider-label { font-size: 0.84rem; color: var(--ps-text-secondary); } .fkv-slider-label strong { color: var(--ps-accent); font-family: var(--ps-font-mono); } .fkv-range { flex: 1; min-width: 180px; accent-color: var(--ps-accent); cursor: pointer; } .fkv-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } @media (max-width: 780px) { .fkv-tiers { grid-template-columns: 1fr; } } .fkv-tier { padding: 12px; border-radius: var(--ps-radius-sm); background: var(--ps-surface); border: 1px solid var(--ps-border); display: flex; flex-direction: column; gap: 8px; } .fkv-tier-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--ps-text); } .fkv-bar { height: 8px; border-radius: 999px; background: var(--ps-bg-subtle); overflow: hidden; border: 1px solid var(--ps-border); } .fkv-fill { height: 100%; transition: width 240ms var(--ps-ease-out); } .fkv-fill-mem { background: var(--ps-accent); } .fkv-fill-l0 { background: var(--ps-warning); } .fkv-fill-l1 { background: var(--ps-success); } .fkv-keys { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; } .fkv-chip { font-family: var(--ps-font-mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; background: var(--ps-accent-soft); color: var(--ps-accent); border: 1px solid var(--ps-border); } .fkv-meta { font-size: 0.76rem; color: var(--ps-text-muted); } .fkv-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } @media (max-width: 680px) { .fkv-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .fkv-kpi { padding: 10px 12px; border-radius: var(--ps-radius-sm); background: var(--ps-surface-elevated); border: 1px solid var(--ps-border); display: flex; flex-direction: column; gap: 4px; } .fkv-kpi-lbl { font-size: 0.74rem; color: var(--ps-text-muted); } .fkv-kpi-val { font-family: var(--ps-font-mono); font-size: 1.05rem; color: var(--ps-text); } .fkv-log { padding: 9px 12px; border-radius: var(--ps-radius-sm); background: var(--ps-code-bg); border: 1px solid var(--ps-code-border); color: var(--ps-code-text); font-family: var(--ps-font-mono); font-size: 0.78rem; }",
+      "js": "const state = { memKeys: ['user:102', 'sess:44', 'cfg:ttl', 'ord:901'], l0: 2, l1: 6, readPct: 75, seq: 1000 }; const memStat = root.querySelector('[data-mem-stat]'); const memBar = root.querySelector('[data-mem-bar]'); const memKeysEl = root.querySelector('[data-mem-keys]'); const l0Stat = root.querySelector('[data-l0-stat]'); const l0Bar = root.querySelector('[data-l0-bar]'); const l1Stat = root.querySelector('[data-l1-stat]'); const l1Bar = root.querySelector('[data-l1-bar]'); const readPctEl = root.querySelector('[data-read-pct]'); const slider = root.querySelector('[data-read-slider]'); const bloomEl = root.querySelector('[data-bloom-rate]'); const p99El = root.querySelector('[data-p99]'); const qpsEl = root.querySelector('[data-qps]'); const waEl = root.querySelector('[data-wa]'); const logEl = root.querySelector('[data-log]'); function render(msg) { const memPct = Math.min(100, Math.round((state.memKeys.length / 8) * 100)); memStat.textContent = state.memKeys.length + ' / 8 slots'; memBar.style.width = memPct + '%'; memKeysEl.innerHTML = state.memKeys.slice(-6).map((k) => '<span class=\"fkv-chip\">' + k + '</span>').join(''); l0Stat.textContent = state.l0 + ' 页'; l0Bar.style.width = Math.min(100, Math.round((state.l0 / 6) * 100)) + '%'; l1Stat.textContent = state.l1 + ' 页 · Bloom 启用'; l1Bar.style.width = Math.min(100, Math.round((state.l1 / 16) * 100)) + '%'; readPctEl.textContent = state.readPct + '%'; const bloom = Math.max(96.4, 99.4 - state.l0 * 0.22).toFixed(1); const p99 = Math.round(14 + state.l0 * 2.5 + (100 - state.readPct) * 0.14); const qps = ((1.05 + state.readPct * 0.0052) - state.l0 * 0.04).toFixed(2); const wa = (1.15 + state.l0 * 0.12 + (100 - state.readPct) * 0.008).toFixed(2); bloomEl.textContent = bloom + '%'; p99El.textContent = p99 + ' us'; qpsEl.textContent = qps + 'M'; waEl.textContent = wa + 'x'; if (msg) logEl.textContent = msg; } function pushKey(count) { let flushed = 0; let compacted = 0; const prefixes = ['user', 'sess', 'order', 'metric', 'node']; for (let i = 0; i < count; i++) { state.seq += 1; const p = prefixes[state.seq % prefixes.length]; state.memKeys.push(p + ':' + state.seq); if (state.memKeys.length >= 8) { state.memKeys = []; state.l0 += 1; flushed += 1; if (state.l0 >= 6) { state.l1 += 3; state.l0 = 1; compacted += 1; } } } const note = compacted ? '已自动触发 L0→L1 Compaction 归并并重建页内布隆位图。' : flushed ? 'MemTable 满 8 槽触发零拷贝刷盘，新增 ' + flushed + ' 个 L0 SSTable。' : '已写入 ' + count + ' 条键至内存跳表（WAL 组提交延迟 4us）。'; render(note); } root.addEventListener('click', (e) => { const btn = e.target.closest('[data-act]'); if (!btn) return; const act = btn.dataset.act; if (act === 'write') pushKey(1); else if (act === 'burst') pushKey(16); else if (act === 'compact') { if (state.l0 === 0) { render('L0 当前为空，无需执行 Compaction。'); return; } state.l1 += Math.max(1, Math.ceil(state.l0 / 2)); state.l0 = 0; render('手动 Compaction 完成：所有 L0 页已归并至 L1 零拷贝 mmap 层。'); } else if (act === 'reset') { state.memKeys = ['user:102', 'sess:44', 'cfg:ttl', 'ord:901']; state.l0 = 2; state.l1 = 6; state.readPct = 75; slider.value = '75'; render('仿真沙盒已重置为初始基准状态。'); } }); slider.addEventListener('input', () => { state.readPct = Number(slider.value); render('读写比例调整为 ' + state.readPct + '% 读 / ' + (100 - state.readPct) + '% 写，延迟与 QPS 已重算。'); }); render();",
+      "fallback_note": "LSM Compaction 交互沙盒需启用浏览器 JavaScript 运行。"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "layout": "split",
+      "badges": [
+        "v2.4.0 稳定版",
+        "Zero-Copy mmap",
+        "MVCC 无锁快照",
+        "零运行时依赖"
+      ],
+      "headline": "把嵌入式存储点查延迟压进 18 微秒",
+      "highlight_text": "18 微秒",
+      "subheadline": "Ferrite-KV 通过 4KB 对齐的 mmap 零拷贝页布局与页内嵌布隆过滤器，直接向业务层返回不可变内存切片，彻底省去每次读取的堆分配与反序列化拷贝。",
+      "actions": [
+        {
+          "label": "复制安装命令",
+          "variant": "primary",
+          "copy_text": "cargo add ferrite-kv"
+        },
+        {
+          "label": "体验实时仿真沙盒",
+          "variant": "secondary",
+          "href": "#live-stage"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "asset_key": "storage_page",
+        "caption": "4096B 零拷贝存储页结构：页头校验、紧凑槽位二分索引与页尾内嵌布隆位图一体化排布"
+      }
+    },
+    {
+      "id": "pain-contrast",
+      "type": "pain-contrast",
+      "nav_label": "为什么零拷贝",
+      "eyebrow": "CORE DIFFERENCE",
+      "title": "拖动对比：传统拷贝读取 vs Ferrite-KV 零拷贝直读",
+      "subtitle": "在高频点查场景中，真正吞噬 CPU 的往往不是磁盘 IO，而是重复的缓冲拷贝、堆内存分配与反序列化。",
+      "variant": "slider",
+      "before": {
+        "label": "传统嵌入式引擎",
+        "title": "每次读取触发 3 次内存拷贝与堆分配",
+        "code": "// 传统路径：PageCache -> 引擎缓冲 -> Vec<u8> -> 反序列化\nlet raw_vec: Vec<u8> = legacy_db.get(b\"user:4091\")?;\nlet record: Session = bincode::deserialize(&raw_vec)?;\n// 峰值并发下引发频繁 allocator 锁竞争与 P99 抖动",
+        "points": [
+          "内核态到用户态多次字节复制",
+          "高并发点查产生大量短生命周期堆对象",
+          "读写锁竞争导致尾延迟毛刺超过 180us"
+        ]
+      },
+      "after": {
+        "label": "Ferrite-KV 零拷贝",
+        "title": "直接借用 mmap 不可变切片，0 堆分配",
+        "code": "// Ferrite-KV 路径：页内布隆过滤 -> 槽位二分 -> 直接借用 &[u8]\nlet snap = db.snapshot(); // O(1) 无锁 MVCC 快照\nif let Some(slice) = snap.get_ref(b\"user:4091\") {\n    let session = slice.as_aligned::<SessionHeader>();\n}",
+        "points": [
+          "直接返回 8 字节对齐的只读内存切片引用",
+          "MVCC 写时复制保证读者全程无锁",
+          "10M 键随机点查 P99 稳定在 18us 以内"
+        ]
+      }
+    },
+    {
+      "id": "live-stage",
+      "type": "live-stage",
+      "nav_label": "实时仿真",
+      "eyebrow": "INTERACTIVE LAB",
+      "title": "亲手推演 LSM 刷盘、布隆过滤与页二进制结构",
+      "subtitle": "在浏览器内直接操作写入与 Compaction 状态机，或切换至底层 4KB 页面二进制检视器逐字节查看布局。",
+      "tabs": [
+        {
+          "id": "lsm-sim",
+          "label": "LSM & 布隆过滤仿真",
+          "kind": "custom-stage",
+          "stage_id": "lsm-sandbox",
+          "caption": "点击写入键触发 MemTable 满槽刷盘，或拖动读写比例滑块观察写放大与 P99 延迟变化。"
+        },
+        {
+          "id": "hex-inspect",
+          "label": "4KB 页面二进制检视器",
+          "kind": "html-demo",
+          "asset_key": "page_inspector",
+          "caption": "独立内嵌子页面演示：单文件模式下自动通过 iframe srcdoc 零依赖加载，站点模式输出独立 demos/ 文件。"
+        }
+      ]
+    },
+    {
+      "id": "walkthrough",
+      "type": "scrolly-walkthrough",
+      "nav_label": "工作流走查",
+      "eyebrow": "THREE-STEP API",
+      "title": "三步集成：从打开存储卷到时间旅行快照",
+      "subtitle": "无需守护进程、无需外置配置文件，三段直观代码即可将 ACID 事务与无锁快照嵌入你的核心进程。",
+      "steps": [
+        {
+          "id": "open-volume",
+          "title": "1. 以零拷贝模式打开本地存储卷",
+          "body": "配置 mmap 映射窗口、页内嵌布隆位宽与 WAL 组提交间隔。引擎启动时自动通过 CRC32C 硬件指令完成崩溃恢复验签。",
+          "pane": {
+            "kind": "code",
+            "filename": "src/main.rs",
+            "lang": "rust",
+            "highlight_lines": [3, 4, 5],
+            "code": "use ferrite_kv::{Database, OpenOptions};\n\nlet db = OpenOptions::new()\n    .mmap_zero_copy(true)\n    .bloom_bits_per_key(10)\n    .wal_group_commit_us(200)\n    .open(\"./data/state.fkv\")?;"
+          }
+        },
+        {
+          "id": "batch-tx",
+          "title": "2. 原子批量写入与组提交落盘",
+          "body": "通过 WriteBatch 将多个关联键打包为单次顺序 WAL 追加，配合写时复制（COW）更新页表，保证断电不产生半页损坏。",
+          "pane": {
+            "kind": "code",
+            "filename": "src/write_tx.rs",
+            "lang": "rust",
+            "highlight_lines": [2, 3, 4, 6],
+            "code": "let mut batch = db.write_batch();\nbatch.put(b\"user:4091:role\", b\"maintainer\");\nbatch.put(b\"user:4091:quota\", b\"10000\");\nbatch.delete(b\"user:4091:temp_token\");\n\nlet commit_epoch = db.commit(batch)?;"
+          }
+        },
+        {
+          "id": "mvcc-snap",
+          "title": "3. 创建 O(1) 无锁快照并跨核并发读取",
+          "body": "任意时刻调用 snapshot() 仅需原子递增当前 Epoch 引用计数；后台扫描、冷备份与在线写入完全互不阻塞。",
+          "pane": {
+            "kind": "image",
+            "asset_key": "throughput_chart",
+            "caption": "8~16 线程并发点查场景下，无锁 MVCC 快照使吞吐量保持近线性扩展。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "type": "bento-grid",
+      "nav_label": "核心特性",
+      "eyebrow": "ENGINEERING SPEC",
+      "title": "为确定性尾延迟打磨的每一层设计",
+      "subtitle": "剔除冗余插件体系，把全部代码预算集中在页布局、缓存行对齐与故障自愈上。",
+      "cards": [
+        {
+          "title": "页内嵌布隆过滤器",
+          "description": "每页末尾保留 128B 紧凑双哈希位图，恰好落入两个 CPU L1 缓存行，99.2% 不存在键在进入页二分查找前直接短路返回。",
+          "icon": "shield",
+          "tag": "L1 Cache 友好",
+          "span": 6,
+          "metric": {
+            "value": "99.2%",
+            "label": "无效磁盘查页过滤率"
+          }
+        },
+        {
+          "title": "硬件加速 CRC32C 端到端校验",
+          "description": "自动探测 x86_64 SSE4.2 与 ARM64 CRC 指令集，对每一笔 WAL 记录与 4KB 数据页执行微秒级静默位翻转检测。",
+          "icon": "cpu",
+          "tag": "数据完整性",
+          "span": 6,
+          "chips": [
+            "SSE4.2",
+            "ARMv8 CRC",
+            "Torn-Write 防护",
+            "fsync 组提交"
+          ]
+        },
+        {
+          "title": "零外部依赖的单一静态库",
+          "description": "核心引擎纯 Rust 编写并提供 C ABI 头文件，编译产物不到 380KB，无需链接 OpenSSL、Snappy 或第三方运行时。",
+          "icon": "box",
+          "tag": "极致轻量",
+          "span": 4,
+          "code_snippet": "libferrite_kv.a  ->  372 KB (stripped)"
+        },
+        {
+          "title": "瞬时热备份与增量快照流",
+          "description": "利用不可变 COW 页特性，直接按 Epoch 差异导出增量页流至对象存储或从节点，备份期间在线读写 P99 波动低于 3%。",
+          "icon": "layers",
+          "tag": "高可用运维",
+          "span": 8,
+          "asset_key": "throughput_chart"
+        }
+      ]
+    },
+    {
+      "id": "terminal-demo",
+      "type": "terminal-replay",
+      "nav_label": "基准实录",
+      "eyebrow": "CLI BENCHMARK",
+      "title": "一条命令复现 1000 万键随机点查压测",
+      "subtitle": "内置 `fkv-bench` 压测与页诊断工具，直接输出分位延迟、写放大系数与布隆过滤命中明细。",
+      "title_bar": "fkv-bench --keys 10M --threads 8 --zero-copy",
+      "autoplay": true,
+      "frames": [
+        {
+          "kind": "prompt",
+          "text": "fkv-bench run --dir ./bench-vol --keys 10000000 --threads 8 --zipf 0.99"
+        },
+        {
+          "kind": "output",
+          "text": "[init] mmap zero-copy enabled | page_size=4096B | bloom=10 bits/key",
+          "delay_ms": 380
+        },
+        {
+          "kind": "output",
+          "text": "[load] wrote 10,000,000 keys in 6.42s (1.55M writes/s, WAL group_commit=200us)",
+          "delay_ms": 480
+        },
+        {
+          "kind": "agent",
+          "text": "[read] running 8-thread Zipfian point-lookup workload (60s window)...",
+          "delay_ms": 520
+        },
+        {
+          "kind": "success",
+          "text": "[done] throughput=1,482,910 ops/s | P50=6.2us | P99=17.8us | bloom_reject=99.24%",
+          "delay_ms": 420
+        },
+        {
+          "kind": "prompt",
+          "text": "fkv-bench verify --dir ./bench-vol --crc32c"
+        },
+        {
+          "kind": "success",
+          "text": "[ok] 28,412 pages verified with 0 checksum errors (0.19s hardware CRC32C)",
+          "delay_ms": 380
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "type": "arch-flow",
+      "nav_label": "分层架构",
+      "eyebrow": "DATAFLOW TOPOLOGY",
+      "title": "清晰的三层读写路径与无锁快照隔离",
+      "subtitle": "所有写入经 WAL 与 MemTable 顺序落盘，所有读请求通过 MVCC Epoch 直达页内布隆与 mmap 零拷贝页。",
+      "nodes": [
+        {
+          "id": "api",
+          "label": "Rust / C ABI",
+          "sublabel": "WriteBatch & Snapshot",
+          "layer": 0
+        },
+        {
+          "id": "wal",
+          "label": "WAL 组提交",
+          "sublabel": "顺序追加 + CRC32C",
+          "layer": 1
+        },
+        {
+          "id": "mem",
+          "label": "MemTable 跳表",
+          "sublabel": "无锁并发内存索引",
+          "layer": 1
+        },
+        {
+          "id": "bloom",
+          "label": "页内布隆网关",
+          "sublabel": "10 bits/key L1 过滤",
+          "layer": 2
+        },
+        {
+          "id": "mmap",
+          "label": "4KB mmap 零拷贝页",
+          "sublabel": "COW 不可变切片直读",
+          "layer": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": "api",
+          "to": "wal",
+          "label": "持久化日志",
+          "animated": true
+        },
+        {
+          "from": "api",
+          "to": "mem",
+          "label": "内存写入",
+          "animated": true
+        },
+        {
+          "from": "mem",
+          "to": "bloom",
+          "label": "L0/L1 刷盘"
+        },
+        {
+          "from": "wal",
+          "to": "mmap",
+          "label": "崩溃恢复"
+        },
+        {
+          "from": "bloom",
+          "to": "mmap",
+          "label": "命中二分定位",
+          "animated": true
+        }
+      ],
+      "notes": [
+        {
+          "title": "写路径：顺序 IO 优先",
+          "detail": "多协程写入在 200us 窗口内自动合并为单次 fdatasync，兼顾 ACID 与百万级吞吐。"
+        },
+        {
+          "title": "读路径：零拷贝直出",
+          "detail": "通过 MVCC Epoch 锁定页表版本，读者全程不抢锁、不复制载荷字节。"
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "type": "metrics-proof",
+      "nav_label": "实测指标",
+      "eyebrow": "VERIFIED BENCHMARKS",
+      "title": "每一项性能数字均可使用内置压测器复现",
+      "subtitle": "测试环境：8 核 ARM/x86 NVMe SSD，10M 键（64B Key / 256B Value），Zipfian 0.99 分布。",
+      "items": [
+        {
+          "value": "1.48M",
+          "unit": "ops/s",
+          "label": "8 线程随机点查吞吐",
+          "evidence": "来源：fkv-bench --keys 10M --threads 8（NVMe Gen4，80% PageCache 命中）"
+        },
+        {
+          "value": "17.8",
+          "unit": "us",
+          "label": "点查 P99 尾延迟",
+          "evidence": "来源：连续 60s 压测直方图统计（对比传统拷贝引擎降低 68% 尾延迟）"
+        },
+        {
+          "value": "0",
+          "unit": "allocs",
+          "label": "热路径点查堆分配次数",
+          "evidence": "来源：DHAT 内存剖析报告，get_ref() 直接借用 8B 对齐 mmap 切片"
+        },
+        {
+          "value": "372",
+          "unit": "KB",
+          "label": "裁剪后静态库体积",
+          "evidence": "来源：cargo build --release --no-default-features 产出 libferrite_kv.a"
+        }
+      ]
+    },
+    {
+      "id": "quickstart",
+      "type": "quickstart-dock",
+      "nav_label": "快速上手",
+      "eyebrow": "GET STARTED",
+      "title": "一分钟内将 Ferrite-KV 接入你的项目",
+      "subtitle": "支持 Rust Crate、C11 静态库与独立 CLI 压测诊断工具三种接入方式。",
+      "prerequisites": [
+        "Rust 1.75+ 或 C11 编译器",
+        "Linux / macOS / Windows 64-bit",
+        "零外部动态库依赖"
+      ],
+      "tabs": [
+        {
+          "id": "rust",
+          "label": "Rust Crate",
+          "description": "通过 Cargo 直接引入核心存储引擎，默认启用零拷贝 mmap 与硬件 CRC32C。",
+          "steps": [
+            "添加 ferrite-kv 依赖至 Cargo.toml",
+            "运行 cargo test 验证当前平台的硬件 CRC32C 加速"
+          ],
+          "code": "cargo add ferrite-kv\ncargo run --example quick_snapshot"
+        },
+        {
+          "id": "c-abi",
+          "label": "C11 / CMake",
+          "description": "面向 C/C++/Zig 宿主程序提供单头文件 ferrite_kv.h 与静态库链接。",
+          "steps": [
+            "编译释放版 C ABI 静态库",
+            "在 CMakeLists.txt 中链接 libferrite_kv.a 并包含 include/ferrite_kv.h"
+          ],
+          "code": "cargo build --release --features c-abi\ncc -O2 app.c -Iinclude target/release/libferrite_kv.a -o app"
+        },
+        {
+          "id": "cli",
+          "label": "内置压测 CLI",
+          "description": "无需编写业务代码，直接安装 fkv-bench 在你的目标硬件上运行基准压测。",
+          "steps": [
+            "安装 fkv-bench 命令行工具",
+            "执行 100 万键快速冒烟压测与整卷 CRC32C 校验"
+          ],
+          "code": "cargo install ferrite-kv-cli\nfkv-bench run --dir ./tmp-bench --keys 1000000 --threads 4"
+        }
+      ]
+    }
+  ]
+}

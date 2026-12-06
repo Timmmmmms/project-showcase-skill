@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="Orbit-Note 本地 Markdown 灵感卡片与日报汇总">
+  <rect width="880" height="480" rx="24" fill="#fffbf5"/>
+  <text x="42" y="54" fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800">灵感卡片盒 · 纯本地 Markdown 双向同步</text>
+  <text x="42" y="78" fill="#78716c" font-family="ui-monospace, Consolas, monospace" font-size="12">~/OrbitVault/daily/2026-12-04.md · 0 云端锁定</text>
+
+  <!-- 卡片 1 -->
+  <rect x="42" y="108" width="250" height="320" rx="20" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+  <rect x="62" y="130" width="76" height="24" rx="12" fill="#ffedd5"/>
+  <text x="100" y="146" text-anchor="middle" fill="#c2410c" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#product</text>
+  <text x="62" y="186" fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">番茄结束轻柔提示</text>
+  <text x="62" y="214" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">不要弹窗抢占焦点，</text>
+  <text x="62" y="236" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">改为太空舱轻微摇晃</text>
+  <text x="62" y="258" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">并亮起薄荷绿呼吸灯。</text>
+  <rect x="62" y="366" width="210" height="40" rx="12" fill="#fff7ed"/>
+  <text x="78" y="390" fill="#ea580c" font-family="ui-monospace, Consolas, monospace" font-size="11.5">✓ 已写入 daily.md</text>
+
+  <!-- 卡片 2 -->
+  <rect x="315" y="108" width="250" height="320" rx="20" fill="#ffffff" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="335" y="130" width="72" height="24" rx="12" fill="#d1fae5"/>
+  <text x="371" y="146" text-anchor="middle" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#design</text>
+  <text x="335" y="186" fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">触感 Q 弹微动效</text>
+  <text x="335" y="214" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">按钮按下时压缩 2px，</text>
+  <text x="335" y="236" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">回弹采用物理弹簧曲线，</text>
+  <text x="335" y="258" fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">兼顾 reduced-motion。</text>
+  <rect x="335" y="366" width="210" height="40" rx="12" fill="#ecfdf5"/>
+  <text x="351" y="390" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="11.5">✦ 关联 2 条笔记</text>
+
+  <!-- 卡片 3 -->
+  <rect x="588" y="108" width="250" height="320" rx="20" fill="#1c1917" stroke="#44403c" stroke-width="2"/>
+  <rect x="608" y="130" width="84" height="24" rx="12" fill="#292524"/>
+  <text x="650" y="146" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">markdown</text>
+  <text x="608" y="186" fill="#fafaf9" font-family="ui-monospace, Consolas, monospace" font-size="12.5">- [x] 09:30 完成原型</text>
+  <text x="608" y="214" fill="#a8a29e" font-family="ui-monospace, Consolas, monospace" font-size="12.5">- [ ] 14:20 整理日报</text>
+  <text x="608" y="242" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="12.5">+ 专注总计 100 min</text>
+  <text x="608" y="270" fill="#fb923c" font-family="ui-monospace, Consolas, monospace" font-size="12.5">+ 灵感捕获 9 条</text>
+  <rect x="608" y="366" width="210" height="40" rx="12" fill="#292524"/>
+  <text x="624" y="390" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Obsidian / Logseq 互通</text>
+</svg>
